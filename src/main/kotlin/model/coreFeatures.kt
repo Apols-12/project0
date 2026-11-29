@@ -391,8 +391,8 @@ class CoreFeature(private val httpClient: HttpClient) {
         side: String,               // "Buy" or "Sell"
         quantity: String,
         leverage: Int,
-        tpPrice: BigDecimal,   // e.g., 5.0 for 5%
-        slPrice: BigDecimal,     // e.g., 2.0 for 2%
+        tpPercent: Double,   // e.g., 5.0 for 5%
+        slPercent: Double,     // e.g., 2.0 for 2%
         category: String = "linear",
         useDemo: Boolean
     ) {
@@ -401,6 +401,24 @@ class CoreFeature(private val httpClient: HttpClient) {
         // 1. Set leverage first
         val leverageOk = setLeverage(apiKey = apiKey, secret = secret, symbol = symbol, category = category, leverage = leverage, baseUrl = url)
         require(leverageOk) { "Failed to set leverage" }
+
+         // 2. Get current price
+        val currentPrice = getCurrentPrice(symbol = symbol, category = category, baseUrl = url)
+
+        // 3. Calculate TP/SL prices based on percentages
+        val tpPrice = if (side.equals("Buy", ignoreCase = true)) {
+            // For Buy, TP percent is above current price
+            currentPrice * (1 + tpPercent / 100)
+        } else {
+             currentPrice * (1 - tpPercent / 100)
+        }
+
+        val slPrice = if (side.equals("Buy", ignoreCase = true)) {
+            // For Buy, SL percent is below current price
+            currentPrice * (1 - slPercent / 100)
+        } else {
+            currentPrice * (1 + slPercent / 100)
+        }
 
         // 4. Place market order with TP/SL attached
         val orderRequest = PlaceOrderRequest(

@@ -50,6 +50,8 @@ data class BotConfig(
     val symbol: String,
     val qty: String,
     val leverage: Int,
+    val tpPercent: Double = 0.05,
+    val slPercent: Double = 0.02,
     val signalConfig: SignalConfig = SignalConfig(),
     val riskConfig: RiskConfig = RiskConfig(),
     val apiKey: String,

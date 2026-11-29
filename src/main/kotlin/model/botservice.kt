@@ -37,8 +37,8 @@ class BotService(private val networkService: NetworkService, private val coreFea
                             symbol = config.symbol,
                             quantity = config.qty,
                             leverage = config.leverage,
-                            tpPrice = prediction.takeProfit,
-                            slPrice = prediction.stopLoss,
+                            tpPercent = config.tpPercent,
+                            slPercent = config.slPercent,
                             category = config.category,
                             useDemo = config.demo
                         )
@@ -54,8 +54,8 @@ class BotService(private val networkService: NetworkService, private val coreFea
                         symbol = config.symbol,
                         quantity = config.qty,
                         leverage = config.leverage,
-                        tpPrice = prediction.takeProfit,
-                        slPrice = prediction.stopLoss,
+                        tpPercent = config.tpPercent,
+                        slPercent = config.slPercent,
                         category = config.category,
                         useDemo = config.demo
                     )
@@ -73,8 +73,8 @@ class BotService(private val networkService: NetworkService, private val coreFea
                             symbol = config.symbol,
                             quantity = config.qty,
                             leverage = config.leverage,
-                            tpPrice = prediction.takeProfit,
-                            slPrice = prediction.stopLoss,
+                            tpPercent = config.tpPercent,
+                            slPercent = config.slPercent,
                             category = config.category,
                             useDemo = config.demo
                         )
@@ -90,8 +90,8 @@ class BotService(private val networkService: NetworkService, private val coreFea
                         symbol = config.symbol,
                         quantity = config.qty,
                         leverage = config.leverage,
-                        tpPrice = prediction.takeProfit,
-                        slPrice = prediction.stopLoss,
+                        tpPercent = config.tpPercent,
+                        slPercent = config.slPercent,
                         category = config.category,
                         useDemo = config.demo
                     )
