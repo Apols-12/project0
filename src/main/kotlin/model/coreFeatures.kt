@@ -408,9 +408,9 @@ class CoreFeature(private val httpClient: HttpClient) {
         // 3. Calculate TP/SL prices based on percentages
         val tpPrice = if (side.equals("Buy", ignoreCase = true)) {
             // For Buy, TP percent is above current price
-            currentPrice * (1 + (tpPercent / 100) * leverage)
+            currentPrice * (1 + (tpPercent / (100 * leverage)))
         } else {
-             currentPrice * (1 - (tpPercent / 100) * leverage)
+             currentPrice * (1 - (tpPercent / (100 * leverage)))
         }
 
         val slPrice = if (side.equals("Buy", ignoreCase = true)) {
